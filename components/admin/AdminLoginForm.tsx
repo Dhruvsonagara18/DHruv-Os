@@ -6,7 +6,7 @@ import { Lock, LogIn } from "lucide-react";
 import { DhruvMonogram } from "@/components/brand/DhruvBrand";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { ErrorState } from "@/components/ui/States";
 
@@ -68,7 +68,9 @@ export function AdminLoginForm({
               {dbConfigured && authConfigured ? "Ready" : "Setup Pending"}
             </Badge>
           </div>
-          <CardTitle className="mt-3 text-2xl">Administrator Sign In</CardTitle>
+          <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground">
+            Administrator Sign In
+          </h1>
           <CardDescription>
             Protected server-side session authentication for DHruv OS CMS.
           </CardDescription>

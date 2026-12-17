@@ -12,7 +12,8 @@
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "test:unit": "tsx --test tests/unit/*.test.ts tests/unit/*.test.mjs"
+    "test:unit": "tsx --test tests/unit/*.test.ts tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/phase1-verify.mjs && node tests/e2e/phase2-verify.mjs && node tests/e2e/phase3-verify.mjs && node tests/e2e/phase4-verify.mjs && node tests/e2e/phase5-6-7-verify.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.143",

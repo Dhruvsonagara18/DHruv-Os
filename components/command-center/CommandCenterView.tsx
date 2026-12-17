@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { DhruvMonogram } from "@/components/brand/DhruvBrand";
 import { openCommandPalette } from "@/components/command-palette/CommandPalette";
+import { InteractiveSignalDeck } from "@/components/command-center/InteractiveSignalDeck";
 import { WorkspaceInspector } from "@/components/command-center/WorkspaceInspector";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -130,6 +131,8 @@ export function CommandCenterView() {
           <WorkspaceInspector />
         </motion.div>
       </section>
+
+      <InteractiveSignalDeck />
 
       {/* 2. Asymmetric Project Intelligence Strip */}
       <section className="mt-16 space-y-6 lg:mt-20">
