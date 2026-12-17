@@ -1,0 +1,65 @@
+# DHruv OS — Development Roadmap
+
+## Phase 0 — Project Foundation *(Completed)*
+- [x] Inspect workspace and verify Node.js, npm, Git, Python environment
+- [x] Initialize isolated Git repository (`main` branch) inside `DHruv-Os`
+- [x] Scaffold Next.js App Router + TypeScript + Tailwind CSS + ESLint shell
+- [x] Author core architecture, blueprint, design system, database, and environment docs
+- [x] Verify initial `tsc`, `eslint`, and `next build` pass
+
+## Phase 1 — Visual Foundation & Design System
+- [ ] Configure `Space Grotesk`, `Inter`, and `JetBrains Mono` via `next/font/google`
+- [ ] Implement Dark & Light design tokens in `app/globals.css` + `ThemeProvider`
+- [ ] Create `DO` geometric monogram SVG logo system and app icons
+- [ ] Build core UI primitives (`Button`, `Card`, `Input`, `Badge`, `Modal`, `Drawer`, `Skeleton`)
+- [ ] Build responsive TopNav, MobileDrawer, Footer, Expandable Search, and `Ctrl/Cmd + K` Command Palette
+- [ ] Implement Command Center homepage (`/`)
+- [ ] Browser test desktop, laptop, tablet, and mobile + light/dark themes
+
+## Phase 2 — Core Public Experience
+- [ ] Inspect `MovieBook`, `GRANTLY`, and existing portfolio references for verified facts only
+- [ ] Build Project Intelligence (`/projects` and `/projects/[slug]`) with React Flow Architecture Viewer
+- [ ] Build Developer Intelligence shell (`/intelligence`) with honest empty/unavailable states
+- [ ] Build Engineering Journal (`/journal` and `/journal/[slug]`) with Markdown/MDX + syntax highlighting
+- [ ] Build About (`/about`) and Contact (`/contact`) pages
+
+## Phase 3 — Backend & Database
+- [ ] Configure PostgreSQL connection + Prisma schema (`prisma/schema.prisma`)
+- [ ] Run initial migrations and verified-only seed script
+- [ ] Implement `lib/db/` repository layer and Zod validation schemas
+- [ ] Implement Auth.js authentication + `middleware.ts` protection
+- [ ] Connect Contact form (`/api/contact`) and Search (`/api/search`) to PostgreSQL
+
+## Phase 4 — Private Control Room (`/admin`)
+- [ ] Secure login + server-side admin layout
+- [ ] Profile, Education, Skills, Experience, and Achievements editors
+- [ ] Project + React Flow Architecture node/edge editor
+- [ ] Journal Markdown editor with Draft/Publish workflow
+- [ ] Contact Message inbox + Site Settings manager
+
+## Phase 5 — Engineering Playground (`/playground`)
+- [ ] Algorithm Visualizer (Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort, BFS, DFS, Dijkstra) with play/pause/step/speed/custom input
+- [ ] Data Structure Lab (Array, Linked List, Stack, Queue, Hash Map, BST, Heap, Graph)
+- [ ] Isolated SQLite WASM SQL Playground (`SELECT`, `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, `INSERT`, `UPDATE`, `DELETE`)
+
+## Phase 6 — AI Portfolio Assistant & External Integrations
+- [ ] GitHub API service with DB caching, timestamps, and rate-limit handling
+- [ ] Optional LeetCode/external adapter with strict availability checks
+- [ ] Vercel AI SDK streaming `/api/assistant` grounded strictly on verified DB content + rate limiting
+
+## Phase 7 — Quality, Security & Deployment Readiness
+- [ ] Full Playwright E2E suite, TypeScript, ESLint, and production build checks
+- [ ] Accessibility, keyboard navigation, and console-error audit
+- [ ] Owner public-content approval checklist before deployment
+
+---
+
+## Emergent vs. Antigravity Division of Work
+
+| Workstream | Tool | Output Destination |
+| --- | --- | --- |
+| Alternative Command Center compositions & visual experiments | **Emergent** | Prototype branch/folder -> reviewed & refactored into `components/` |
+| Playground micro-layout & card proportion exploration | **Emergent** | Visual reference -> refactored to `DESIGN_SYSTEM.md` tokens |
+| Next.js App Router, Prisma, Auth, API routes, Security | **Antigravity** | `app/`, `lib/`, `prisma/` |
+| Interactive React Flow, Playground Engines, AI & GitHub Services | **Antigravity** | `components/`, `lib/playground/`, `lib/ai/` |
+| Testing (`tsc`, `eslint`, unit, Playwright E2E) & QA | **Antigravity** | `tests/` & CI checks |
