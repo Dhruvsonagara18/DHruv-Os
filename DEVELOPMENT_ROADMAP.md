@@ -7,14 +7,14 @@
 - [x] Author core architecture, blueprint, design system, database, and environment docs
 - [x] Verify initial `tsc`, `eslint`, and `next build` pass
 
-## Phase 1 — Visual Foundation & Design System
-- [ ] Configure `Space Grotesk`, `Inter`, and `JetBrains Mono` via `next/font/google`
-- [ ] Implement Dark & Light design tokens in `app/globals.css` + `ThemeProvider`
-- [ ] Create `DO` geometric monogram SVG logo system and app icons
-- [ ] Build core UI primitives (`Button`, `Card`, `Input`, `Badge`, `Modal`, `Drawer`, `Skeleton`)
-- [ ] Build responsive TopNav, MobileDrawer, Footer, Expandable Search, and `Ctrl/Cmd + K` Command Palette
-- [ ] Implement Command Center homepage (`/`)
-- [ ] Browser test desktop, laptop, tablet, and mobile + light/dark themes
+## Phase 1 — Visual Foundation & Design System *(Completed)*
+- [x] Configure `Space Grotesk`, `Inter`, and `JetBrains Mono` via `next/font/google`
+- [x] Implement Dark & Light design tokens in `app/globals.css` + `ThemeProvider`
+- [x] Create `DO` geometric monogram SVG logo system and app icons
+- [x] Build core UI primitives (`Button`, `Card`, `Input`, `Badge`, `Skeleton`, `EmptyState`, `ErrorState`)
+- [x] Build responsive TopNav, MobileDrawer, Footer, Expandable Search, and `Ctrl/Cmd + K` Command Palette
+- [x] Implement Command Center homepage (`/`)
+- [x] Browser test desktop, laptop, tablet, and mobile + light/dark themes
 
 ## Phase 2 — Core Public Experience
 - [ ] Inspect `MovieBook`, `GRANTLY`, and existing portfolio references for verified facts only

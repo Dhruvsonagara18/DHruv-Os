@@ -2,6 +2,14 @@
 
 All notable changes to **DHruv OS** are documented in this file.
 
+## [0.2.0] — Phase 1: Visual Foundation & Command Center (Completed)
+- Implemented Dark (`#0B0D10`) and Light (`#F7F6F2`) CSS design token themes with zero-flash persistence (`ThemeProvider` + inline init script) and `MotionConfig reducedMotion="user"`.
+- Built custom geometric `DO` monogram logo system (`DhruvMonogram`, `DhruvLogo`, `DhruvAppIcon`, `DhruvLoader`, `app/icon.svg`).
+- Built shared UI component library (`Button`, `Card`, `Badge`, `Input`, `Textarea`, `Skeleton`, `EmptyState`, `ErrorState`).
+- Implemented `TopNav` with active `layoutId` underline, responsive `MobileDrawer`, `Footer`, `ExpandableSearch` (hover-widening pill -> live `/api/search` categorized dropdown; mobile full-screen modal), and `Ctrl/Cmd + K` `CommandPalette`.
+- Implemented Command Center homepage (`/`) with `WorkspaceInspector` (real OS console commands, module directory, verified manifest) and starter project/playground/intelligence routes (`/projects`, `/projects/[slug]`, `/playground`, `/intelligence`, `/journal`, `/about`, `/contact`, `/admin`).
+- Verified `tsc --noEmit`, `eslint`, `next build`, and Playwright browser QA across 1440px, 1280px, 768px, and 390px viewports with dark/light themes and zero console errors.
+
 ## [0.1.0] — Phase 0: Project Foundation (Completed)
 - Initialized isolated Git repository on `main` inside `DHruv-Os`.
 - Authored core architectural and design documentation:

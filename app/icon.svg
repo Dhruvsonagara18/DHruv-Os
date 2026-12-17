@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0B0D10" stroke="#29313D" stroke-width="1.5"/>
+  <!-- Architectural D frame -->
+  <path
+    d="M7 9H12.5C15.5376 9 18 11.4624 18 14.5V17.5C18 20.5376 15.5376 23 12.5 23H7V9Z"
+    stroke="#F3F1EA"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Interlocking O aperture -->
+  <rect
+    x="14"
+    y="11"
+    width="11"
+    height="10"
+    rx="5"
+    stroke="#668CFF"
+    stroke-width="2"
+  />
+  <!-- Kernel node -->
+  <circle cx="19.5" cy="16" r="1.75" fill="#83D6C2"/>
+</svg>
