@@ -1,6 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  FileText,
+  GraduationCap,
+  ShieldCheck,
+} from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { EmptyState, Skeleton } from "@/components/ui/States";
@@ -20,9 +27,19 @@ async function AboutContent() {
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
             Verified Profile
           </p>
-          <Badge variant="mono">
-            Source: {profile.dataSource === "database" ? "PostgreSQL" : "Verified Baseline"}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            {profile.availabilityStatus ? (
+              <Badge variant="success" dot>
+                {profile.availabilityStatus}
+              </Badge>
+            ) : null}
+            <Badge variant="mono">
+              Source:{" "}
+              {profile.dataSource === "database"
+                ? "PostgreSQL"
+                : "Verified Baseline"}
+            </Badge>
+          </div>
         </div>
         <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {profile.fullName}
@@ -31,6 +48,11 @@ async function AboutContent() {
         {profile.shortBio ? (
           <p className="max-w-2xl text-sm leading-6 text-muted">
             {profile.shortBio}
+          </p>
+        ) : null}
+        {profile.longBio ? (
+          <p className="max-w-3xl text-sm leading-6 text-muted">
+            {profile.longBio}
           </p>
         ) : null}
       </div>
@@ -53,10 +75,11 @@ async function AboutContent() {
                 <p>
                   {edu.degree}
                   {edu.department ? ` in ${edu.department}` : ""}
+                  {edu.gradeText ? ` • ${edu.gradeText}` : ""}
                 </p>
               </div>
             ))}
-            <p className="pt-2">
+            <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href={profile.githubUrl}
                 target="_blank"
@@ -66,7 +89,29 @@ async function AboutContent() {
                 GitHub Profile
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-            </p>
+              {profile.linkedinUrl ? (
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-accent hover:text-accent-hover"
+                >
+                  LinkedIn
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+              {profile.resumeUrl ? (
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-success hover:underline"
+                >
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  Resume
+                </a>
+              ) : null}
+            </div>
           </CardContent>
         </Card>
 
@@ -99,7 +144,67 @@ async function AboutContent() {
         </Card>
       ) : null}
 
-      {profile.experiencesCount === 0 && profile.achievementsCount === 0 ? (
+      {profile.experiences.length > 0 ? (
+        <Card className="mt-6">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Briefcase className="h-4 w-4 text-accent" aria-hidden="true" />
+              <CardTitle className="text-base">Verified Experience</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {profile.experiences.map((exp) => (
+              <div
+                key={exp.id}
+                className="rounded-[12px] border border-border bg-surface-elevated/60 p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    {exp.role} — {exp.company}
+                  </p>
+                  {exp.isCurrent ? <Badge variant="success">Current</Badge> : null}
+                </div>
+                <p className="mt-1.5 text-xs leading-5 text-muted">{exp.summary}</p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {profile.achievements.length > 0 ? (
+        <Card className="mt-6">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Award className="h-4 w-4 text-warning" aria-hidden="true" />
+              <CardTitle className="text-base">Verified Achievements</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2">
+            {profile.achievements.map((ach) => (
+              <div
+                key={ach.id}
+                className="rounded-[12px] border border-border bg-surface-elevated/60 p-4"
+              >
+                <p className="font-display text-sm font-semibold text-foreground">
+                  {ach.title}
+                </p>
+                {ach.issuer ? (
+                  <p className="mt-0.5 font-mono text-[11px] text-accent">
+                    {ach.issuer}
+                  </p>
+                ) : null}
+                {ach.description ? (
+                  <p className="mt-1.5 text-xs leading-5 text-muted">
+                    {ach.description}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {profile.experiences.length === 0 && profile.achievements.length === 0 ? (
         <div className="mt-6">
           <EmptyState
             title="Extended Profile Sections Awaiting Owner Verification"

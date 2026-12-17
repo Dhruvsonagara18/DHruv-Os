@@ -91,10 +91,12 @@ export async function verifyAdminToken(
 }
 
 export async function getAdminSession(): Promise<AdminSessionPayload | null> {
+  // Always read cookies() first so Next.js Cache Components never prerenders
+  // auth-guarded routes into static shells when AUTH_SECRET is unset at build time.
+  const cookieStore = await cookies();
   if (!isAuthConfigured()) {
     return null;
   }
-  const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   if (!token) return null;
   return verifyAdminToken(token);

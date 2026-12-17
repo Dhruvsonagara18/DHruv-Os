@@ -2,6 +2,13 @@
 
 All notable changes to **DHruv OS** are documented in this file.
 
+## [0.5.0] — Phase 4: Private Control Room CMS (Completed)
+- Implemented 9 protected Control Room API route handlers (`/api/admin/profile`, `education`, `projects`, `technologies`, `experience`, `achievements`, `journal`, `messages`, `settings`) guarded by `guardAdminMutation` / `guardAdminRead` (HS256 session verification + same-origin CSRF check).
+- Built responsive Control Room shell (`AdminShell`) and full CMS editors under `app/admin/(protected)/` for Profile, Education, Projects + React Flow nodes/edges, Skills Catalog (without arbitrary percentage bars), Experience & Achievements, Engineering Journal, Contact Inbox triage, and Site Settings.
+- Connected `/about` (`getPublicProfileData`) to render published Education, Experience, Achievements, Skills, Resume, and Availability from PostgreSQL when connected.
+- Fixed Next.js 16 `cacheComponents` build-time prerender redirect issue in `lib/auth/session.ts` by reading `cookies()` before inspecting `AUTH_SECRET`.
+- Added Zod schema unit tests (`tests/unit/schemas.test.ts`) and Control Room E2E verification (`tests/e2e/phase4-verify.mjs`); all 5 unit tests, `tsc`, `eslint`, `next build`, and `PHASE4_BROWSER_QA_PASSED` succeeded.
+
 ## [0.4.0] — Phase 3: Backend, PostgreSQL Schema & Auth Security (Completed)
 - Authored complete 22-model PostgreSQL schema in `prisma/schema.prisma` (`AdminUser`, `Profile`, `Education`, `Experience`, `Achievement`, `Certification`, `Technology`, `Project` + child architecture/feature tables, `BlogCategory`/`BlogPost`/`BlogTag`, `ContactMessage`, `Activity`, `SiteSetting`, `ExternalIntegration`, `AnalyticsEvent`).
 - Authored idempotent verified-only `prisma/seed.ts` and generated Prisma Client (`v6.19.3`).
