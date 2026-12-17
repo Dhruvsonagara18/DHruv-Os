@@ -30,12 +30,13 @@
 - [x] Implement signed HS256 HTTP-only Auth (`lib/auth/session.ts`) + Next.js 16 `proxy.ts` protection
 - [x] Connect Contact (`/api/contact`), Search (`/api/search`), Health (`/api/health`), Projects, Journal, and About routes to repository layer
 
-## Phase 4 — Private Control Room (`/admin`)
-- [ ] Secure login + server-side admin layout
-- [ ] Profile, Education, Skills, Experience, and Achievements editors
-- [ ] Project + React Flow Architecture node/edge editor
-- [ ] Journal Markdown editor with Draft/Publish workflow
-- [ ] Contact Message inbox + Site Settings manager
+## Phase 4 — Private Control Room (`/admin`) *(Completed)*
+- [x] Secure login (`/admin/login`) + server-side `AdminShell` layout with `proxy.ts` & dynamic cookie checks
+- [x] Profile, Education, Skills, Experience, and Achievements editors
+- [x] Project + React Flow Architecture node/edge editor
+- [x] Journal Markdown editor with Draft/Publish workflow
+- [x] Contact Message inbox + Site Settings manager
+- [x] Connected `/about` and public repositories to CMS-managed fields
 
 ## Phase 5 — Engineering Playground (`/playground`)
 - [ ] Algorithm Visualizer (Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort, BFS, DFS, Dijkstra) with play/pause/step/speed/custom input
