@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
+  BookOpen,
   Clock,
   CornerDownLeft,
   FolderGit2,
@@ -24,6 +25,7 @@ const RECENT_STORAGE_KEY = "dhruv-os-recent-searches";
 
 const CATEGORY_ORDER: SearchEntry["category"][] = [
   "Projects",
+  "Journal",
   "Pages",
   "Playground",
   "Commands",
@@ -33,6 +35,8 @@ function CategoryIcon({ category }: { category: SearchEntry["category"] }) {
   switch (category) {
     case "Projects":
       return <FolderGit2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
+    case "Journal":
+      return <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
     case "Playground":
       return <FlaskConical className="h-3.5 w-3.5 text-success" aria-hidden="true" />;
     default:

@@ -16,12 +16,12 @@
 - [x] Implement Command Center homepage (`/`)
 - [x] Browser test desktop, laptop, tablet, and mobile + light/dark themes
 
-## Phase 2 — Core Public Experience
-- [ ] Inspect `MovieBook`, `GRANTLY`, and existing portfolio references for verified facts only
-- [ ] Build Project Intelligence (`/projects` and `/projects/[slug]`) with React Flow Architecture Viewer
-- [ ] Build Developer Intelligence shell (`/intelligence`) with honest empty/unavailable states
-- [ ] Build Engineering Journal (`/journal` and `/journal/[slug]`) with Markdown/MDX + syntax highlighting
-- [ ] Build About (`/about`) and Contact (`/contact`) pages
+## Phase 2 — Core Public Experience *(Completed)*
+- [x] Inspect `MovieBook`, `GRANTLY`, and existing portfolio references for verified facts only
+- [x] Build Project Intelligence (`/projects` and `/projects/[slug]`) with React Flow Architecture Viewer
+- [x] Build Developer Intelligence layout (`/intelligence`) with honest empty/unavailable states
+- [x] Build Engineering Journal (`/journal` and `/journal/[slug]`) with Markdown/MDX + syntax highlighting
+- [x] Build Contact (`/contact`) validated intake form and SEO (`sitemap.ts`, `robots.ts`)
 
 ## Phase 3 — Backend & Database
 - [ ] Configure PostgreSQL connection + Prisma schema (`prisma/schema.prisma`)

@@ -1,3 +1,6 @@
+import { JOURNAL_ARTICLES } from "@/lib/data/journal-data";
+import { PROJECT_CASE_STUDIES } from "@/lib/data/projects-data";
+
 export type VerificationTag = "VERIFIED" | "REFERENCE" | "DEPLOYED" | "PLANNED";
 
 export interface NavDestination {
@@ -27,7 +30,7 @@ export interface SearchEntry {
   title: string;
   subtitle: string;
   href: string;
-  category: "Pages" | "Projects" | "Playground" | "Commands";
+  category: "Pages" | "Projects" | "Journal" | "Playground" | "Commands";
   keywords: string[];
   external?: boolean;
 }
@@ -111,31 +114,20 @@ export const SECONDARY_NAV: NavDestination[] = [
   },
 ];
 
-export const STARTER_PROJECTS: ProjectSummary[] = [
-  {
-    slug: "moviebook",
-    title: "MovieBook",
-    tagline: "Movie discovery and review platform concept",
-    repoName: "Dhruvsonagara18/MovieBook",
-    repoUrl: "https://github.com/Dhruvsonagara18/MovieBook",
-    stack: ["React", "Vite", "Node.js", "Express", "MySQL"],
-    statusLabel: "Reference Repository",
-    verification: "REFERENCE",
-    note: "Starting reference project. Full case-study architecture and verified feature breakdown will be populated after Phase 2 repository inspection.",
-  },
-  {
-    slug: "grantly",
-    title: "GRANTLY",
-    tagline: "Scholarship discovery platform",
-    repoName: "Dhruvsonagara18/GRANTLY",
-    repoUrl: "https://github.com/Dhruvsonagara18/GRANTLY",
-    liveUrl: "https://grantly-peach.vercel.app/",
-    stack: ["Web Application", "Vercel Deployment"],
-    statusLabel: "Live Reference",
-    verification: "DEPLOYED",
-    note: "Existing deployment referenced by owner. Technical stack and architecture breakdown will be verified from repository inspection in Phase 2.",
-  },
-];
+export const STARTER_PROJECTS: ProjectSummary[] = PROJECT_CASE_STUDIES.map(
+  (project) => ({
+    slug: project.slug,
+    title: project.title,
+    tagline: project.tagline,
+    repoName: project.repoName,
+    repoUrl: project.repoUrl,
+    liveUrl: project.liveUrl,
+    stack: project.stack.slice(0, 5),
+    statusLabel: project.statusLabel,
+    verification: project.verification === "DEPLOYED" ? "DEPLOYED" : "VERIFIED",
+    note: project.summary,
+  })
+);
 
 export const PLAYGROUND_TRACKS = [
   {
@@ -178,16 +170,28 @@ export const GLOBAL_SEARCH_ENTRIES: SearchEntry[] = [
     category: "Pages" as const,
     keywords: [item.label.toLowerCase(), item.id, "cms", "admin", "message"],
   })),
-  ...STARTER_PROJECTS.map((project) => ({
+  ...PROJECT_CASE_STUDIES.map((project) => ({
     id: `project-${project.slug}`,
     title: project.title,
-    subtitle: `${project.tagline} • ${project.stack.join(", ")}`,
+    subtitle: `${project.tagline} • ${project.stack.slice(0, 4).join(", ")}`,
     href: `/projects/${project.slug}`,
     category: "Projects" as const,
     keywords: [
       project.title.toLowerCase(),
       project.slug,
       ...project.stack.map((s) => s.toLowerCase()),
+    ],
+  })),
+  ...JOURNAL_ARTICLES.filter((a) => a.status === "PUBLISHED").map((article) => ({
+    id: `journal-${article.slug}`,
+    title: article.title,
+    subtitle: `${article.category} • ${article.readingTimeMin} min read`,
+    href: `/journal/${article.slug}`,
+    category: "Journal" as const,
+    keywords: [
+      article.title.toLowerCase(),
+      article.category.toLowerCase(),
+      ...article.tags.map((t) => t.toLowerCase()),
     ],
   })),
   ...PLAYGROUND_TRACKS.map((track) => ({

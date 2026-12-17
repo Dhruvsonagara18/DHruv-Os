@@ -2,6 +2,14 @@
 
 All notable changes to **DHruv OS** are documented in this file.
 
+## [0.3.0] — Phase 2: Core Public Experience (Completed)
+- Inspected `MovieBook`, `GRANTLY`, `portfolio`, and `portfolio-dhruv` in read-only mode to extract only verified architectural facts without inventing claims.
+- Built **Project Intelligence** (`/projects` and `/projects/[slug]`) with filterable `ProjectExplorer`, detailed case studies (`MovieBook`, `GRANTLY`), and interactive `@xyflow/react` `ArchitectureCanvas` with layer filtering and node inspection.
+- Built **Developer Intelligence** (`/intelligence`) with server-cached telemetry design and explicit honest unavailable states.
+- Built **Engineering Journal** (`/journal` and `/journal/[slug]`) with category/tag/keyword filtering, reading time calculation, GFM Markdown rendering (`react-markdown`, `remark-gfm`, `rehype-highlight`), and syntax highlighting.
+- Built **Contact** (`/contact` + `/api/contact`) with client/server input validation, honeypot spam guard, and in-memory IP rate limiting, plus `app/sitemap.ts` and `app/robots.ts`.
+- Verified `tsc --noEmit`, `eslint`, `next build`, and `tests/e2e/phase2-verify.mjs` (`PHASE2_BROWSER_QA_PASSED`).
+
 ## [0.2.0] — Phase 1: Visual Foundation & Command Center (Completed)
 - Implemented Dark (`#0B0D10`) and Light (`#F7F6F2`) CSS design token themes with zero-flash persistence (`ThemeProvider` + inline init script) and `MotionConfig reducedMotion="user"`.
 - Built custom geometric `DO` monogram logo system (`DhruvMonogram`, `DhruvLogo`, `DhruvAppIcon`, `DhruvLoader`, `app/icon.svg`).

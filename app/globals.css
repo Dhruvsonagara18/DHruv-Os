@@ -94,6 +94,51 @@ body {
   outline-offset: 2px;
 }
 
+/* Engineering Journal Syntax Highlighting */
+.hljs {
+  color: var(--foreground);
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-title,
+.hljs-section {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-attribute {
+  color: var(--success);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-built_in {
+  color: var(--warning);
+}
+.hljs-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* React Flow theme integration */
+.react-flow__controls {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.react-flow__controls-button {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.react-flow__controls-button:hover {
+  background-color: var(--surface-elevated) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
