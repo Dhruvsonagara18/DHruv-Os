@@ -1,9 +1,16 @@
+import { Suspense } from "react";
 import { JournalExplorer } from "@/components/journal/JournalExplorer";
-import { JOURNAL_ARTICLES } from "@/lib/data/journal-data";
+import { Skeleton } from "@/components/ui/States";
+import { getPublishedJournalArticles } from "@/lib/db/repositories/journal";
 
 export const metadata = {
   title: "Engineering Journal",
 };
+
+async function JournalList() {
+  const articles = await getPublishedJournalArticles();
+  return <JournalExplorer articles={articles} />;
+}
 
 export default function JournalPage() {
   return (
@@ -20,7 +27,16 @@ export default function JournalPage() {
         </p>
       </div>
 
-      <JournalExplorer articles={JOURNAL_ARTICLES} />
+      <Suspense
+        fallback={
+          <div className="grid gap-6 md:grid-cols-2">
+            <Skeleton className="h-64 w-full rounded-[14px]" />
+            <Skeleton className="h-64 w-full rounded-[14px]" />
+          </div>
+        }
+      >
+        <JournalList />
+      </Suspense>
     </div>
   );
 }

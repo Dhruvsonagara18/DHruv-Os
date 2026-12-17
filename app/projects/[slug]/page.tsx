@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectCaseStudyView } from "@/components/projects/ProjectCaseStudyView";
 import { Skeleton } from "@/components/ui/States";
 import { PROJECT_CASE_STUDIES } from "@/lib/data/projects-data";
+import { getPublishedProjectBySlug } from "@/lib/db/repositories/projects";
 
 export function generateStaticParams() {
   return PROJECT_CASE_STUDIES.map((project) => ({ slug: project.slug }));
@@ -14,7 +15,7 @@ async function ProjectDetailLoader({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = PROJECT_CASE_STUDIES.find((p) => p.slug === slug);
+  const project = await getPublishedProjectBySlug(slug);
 
   if (!project) {
     notFound();

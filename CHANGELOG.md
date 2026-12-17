@@ -2,6 +2,14 @@
 
 All notable changes to **DHruv OS** are documented in this file.
 
+## [0.4.0] — Phase 3: Backend, PostgreSQL Schema & Auth Security (Completed)
+- Authored complete 22-model PostgreSQL schema in `prisma/schema.prisma` (`AdminUser`, `Profile`, `Education`, `Experience`, `Achievement`, `Certification`, `Technology`, `Project` + child architecture/feature tables, `BlogCategory`/`BlogPost`/`BlogTag`, `ContactMessage`, `Activity`, `SiteSetting`, `ExternalIntegration`, `AnalyticsEvent`).
+- Authored idempotent verified-only `prisma/seed.ts` and generated Prisma Client (`v6.19.3`).
+- Built shared Zod schemas (`lib/validation/schemas.ts`) and resilient PostgreSQL repositories (`lib/db/prisma.ts`, `lib/db/repositories/*`) with verified baseline fallback when `DATABASE_URL` is unconfigured.
+- Implemented signed HS256 HTTP-only cookie authentication (`lib/auth/session.ts`), Next.js 16 `proxy.ts` route protection for `/admin/*`, `/api/auth/login|logout|session`, login rate limiting, same-origin CSRF checks, `/admin/login`, and authenticated `/admin` shell.
+- Connected `/api/contact`, `/api/search`, `/api/health`, `/projects`, `/projects/[slug]`, `/journal`, `/journal/[slug]`, and `/about` to the repository layer.
+- Verified `npm run test:unit`, `npm run typecheck`, `npm run lint`, `npm run build`, and `tests/e2e/phase3-verify.mjs` (`PHASE3_BROWSER_QA_PASSED`).
+
 ## [0.3.0] — Phase 2: Core Public Experience (Completed)
 - Inspected `MovieBook`, `GRANTLY`, `portfolio`, and `portfolio-dhruv` in read-only mode to extract only verified architectural facts without inventing claims.
 - Built **Project Intelligence** (`/projects` and `/projects/[slug]`) with filterable `ProjectExplorer`, detailed case studies (`MovieBook`, `GRANTLY`), and interactive `@xyflow/react` `ArchitectureCanvas` with layer filtering and node inspection.

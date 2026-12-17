@@ -1,9 +1,16 @@
+import { Suspense } from "react";
 import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
-import { PROJECT_CASE_STUDIES } from "@/lib/data/projects-data";
+import { Skeleton } from "@/components/ui/States";
+import { getPublishedProjects } from "@/lib/db/repositories/projects";
 
 export const metadata = {
   title: "Projects",
 };
+
+async function ProjectsList() {
+  const projects = await getPublishedProjects();
+  return <ProjectExplorer projects={projects} />;
+}
 
 export default function ProjectsPage() {
   return (
@@ -20,7 +27,16 @@ export default function ProjectsPage() {
         </p>
       </div>
 
-      <ProjectExplorer projects={PROJECT_CASE_STUDIES} />
+      <Suspense
+        fallback={
+          <div className="grid gap-6 md:grid-cols-2">
+            <Skeleton className="h-72 w-full rounded-[14px]" />
+            <Skeleton className="h-72 w-full rounded-[14px]" />
+          </div>
+        }
+      >
+        <ProjectsList />
+      </Suspense>
     </div>
   );
 }

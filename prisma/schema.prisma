@@ -1,0 +1,389 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  ADMIN
+}
+
+enum TechCategory {
+  LANGUAGE
+  FRAMEWORK
+  DATABASE
+  TOOL
+  CLOUD
+  CONCEPT
+}
+
+enum ProjectStatus {
+  IDEA
+  IN_PROGRESS
+  DEPLOYED
+  ARCHIVED
+}
+
+enum VerificationState {
+  VERIFIED_PUBLISHED
+  VERIFIED_UNPUBLISHED
+  DEMO
+}
+
+enum ProjectImageKind {
+  SCREENSHOT
+  DIAGRAM
+  MOCKUP
+}
+
+enum ArchLayer {
+  CLIENT
+  API
+  SERVICE
+  DATABASE
+  EXTERNAL
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum ActivityKind {
+  PROJECT_UPDATE
+  ARTICLE_PUBLISHED
+  EXPERIMENT
+  MILESTONE
+}
+
+enum IntegrationProvider {
+  GITHUB
+  LEETCODE
+  OTHER
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         AdminRole @default(ADMIN)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Profile {
+  id                 String   @id @default("primary")
+  fullName           String
+  headline           String
+  shortBio           String   @db.Text
+  longBio            String?  @db.Text
+  location           String
+  avatarUrl          String?
+  resumeUrl          String?
+  availabilityStatus String?
+  email              String?
+  githubUrl          String?
+  linkedinUrl        String?
+  xUrl               String?
+  websiteUrl         String?
+  isPublic           Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+}
+
+model Education {
+  id          String    @id @default(cuid())
+  institution String
+  degree      String
+  department  String?
+  location    String?
+  startDate   DateTime?
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  gradeText   String?
+  highlights  String[]  @default([])
+  isPublished Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Experience {
+  id             String    @id @default(cuid())
+  company        String
+  role           String
+  employmentType String?
+  location       String?
+  startDate      DateTime?
+  endDate        DateTime?
+  isCurrent      Boolean   @default(false)
+  summary        String    @db.Text
+  highlights     String[]  @default([])
+  isPublished    Boolean   @default(false)
+  sortOrder      Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Achievement {
+  id          String    @id @default(cuid())
+  title       String
+  issuer      String?
+  achievedAt  DateTime?
+  description String?   @db.Text
+  proofUrl    String?
+  category    String?
+  isPublished Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Certification {
+  id            String    @id @default(cuid())
+  name          String
+  issuer        String
+  issuedAt      DateTime?
+  expiresAt     DateTime?
+  credentialId  String?
+  credentialUrl String?
+  isPublished   Boolean   @default(false)
+  sortOrder     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Technology {
+  id                  String              @id @default(cuid())
+  name                String              @unique
+  slug                String              @unique
+  category            TechCategory        @default(TOOL)
+  iconName            String?
+  isFeaturedOnProfile Boolean             @default(false)
+  isPublished         Boolean             @default(false)
+  sortOrder           Int                 @default(0)
+  projects            ProjectTechnology[]
+
+  @@index([isPublished, category, sortOrder])
+}
+
+model Project {
+  id                 String                    @id @default(cuid())
+  slug               String                    @unique
+  title              String
+  tagline            String
+  summary            String                    @db.Text
+  problemStatement   String                    @db.Text
+  motivation         String                    @db.Text
+  frontendNotes      String?                   @db.Text
+  backendNotes       String?                   @db.Text
+  databaseNotes      String?                   @db.Text
+  apiNotes           String?                   @db.Text
+  challenges         String?                   @db.Text
+  decisions          String?                   @db.Text
+  solutions          String?                   @db.Text
+  futureImprovements String[]                  @default([])
+  status             ProjectStatus             @default(IN_PROGRESS)
+  statusLabel        String                    @default("In Progress")
+  verificationState  VerificationState         @default(VERIFIED_UNPUBLISHED)
+  isFeatured         Boolean                   @default(false)
+  isPublished        Boolean                   @default(false)
+  demoUrl            String?
+  repoUrl            String?
+  repoName           String?
+  timelineLabel      String?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  sortOrder          Int                       @default(0)
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  technologies       ProjectTechnology[]
+  images             ProjectImage[]
+  features           ProjectFeature[]
+  architectureNodes  ProjectArchitectureNode[]
+  architectureEdges  ProjectArchitectureEdge[]
+
+  @@index([isPublished, isFeatured, sortOrder])
+}
+
+model ProjectTechnology {
+  projectId    String
+  technologyId String
+  roleNote     String?
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+}
+
+model ProjectImage {
+  id        String           @id @default(cuid())
+  projectId String
+  url       String
+  alt       String
+  caption   String?
+  kind      ProjectImageKind @default(SCREENSHOT)
+  sortOrder Int              @default(0)
+  project   Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, sortOrder])
+}
+
+model ProjectFeature {
+  id          String  @id @default(cuid())
+  projectId   String
+  title       String
+  description String  @db.Text
+  isCompleted Boolean @default(true)
+  sortOrder   Int     @default(0)
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, sortOrder])
+}
+
+model ProjectArchitectureNode {
+  id        String    @id @default(cuid())
+  projectId String
+  nodeKey   String
+  label     String
+  layer     ArchLayer
+  summary   String    @db.Text
+  techStack String[]  @default([])
+  posX      Float     @default(0)
+  posY      Float     @default(0)
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, nodeKey])
+}
+
+model ProjectArchitectureEdge {
+  id        String  @id @default(cuid())
+  projectId String
+  sourceKey String
+  targetKey String
+  label     String
+  protocol  String?
+  animated  Boolean @default(false)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model BlogCategory {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  posts       BlogPost[]
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  excerpt        String        @db.Text
+  contentMdx     String        @db.Text
+  coverImageUrl  String?
+  readingTimeMin Int           @default(1)
+  status         PostStatus    @default(DRAFT)
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags           BlogPostTag[]
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model BlogTag {
+  id    String        @id @default(cuid())
+  name  String        @unique
+  slug  String        @unique
+  posts BlogPostTag[]
+}
+
+model BlogPostTag {
+  postId String
+  tagId  String
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+model ContactMessage {
+  id          String        @id @default(cuid())
+  senderName  String
+  senderEmail String
+  subject     String
+  body        String        @db.Text
+  status      MessageStatus @default(UNREAD)
+  ipHash      String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Activity {
+  id           String       @id @default(cuid())
+  kind         ActivityKind
+  title        String
+  summary      String?      @db.Text
+  referenceUrl String?
+  occurredAt   DateTime     @default(now())
+  isPublished  Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+
+  @@index([isPublished, occurredAt])
+}
+
+model SiteSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       Json
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model ExternalIntegration {
+  id           String              @id @default(cuid())
+  provider     IntegrationProvider @unique
+  username     String?
+  isEnabled    Boolean             @default(false)
+  cachedData   Json?
+  lastSyncedAt DateTime?
+  lastError    String?
+  updatedAt    DateTime            @updatedAt
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  path      String
+  eventType String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt, eventType])
+}

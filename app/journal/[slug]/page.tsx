@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { ArticleReader } from "@/components/journal/ArticleReader";
 import { Skeleton } from "@/components/ui/States";
 import { JOURNAL_ARTICLES } from "@/lib/data/journal-data";
+import {
+  getPublishedArticleBySlug,
+  getPublishedJournalArticles,
+} from "@/lib/db/repositories/journal";
 
 export function generateStaticParams() {
   return JOURNAL_ARTICLES.filter((a) => a.status === "PUBLISHED").map(
@@ -16,17 +20,14 @@ async function JournalDetailLoader({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = JOURNAL_ARTICLES.find(
-    (a) => a.slug === slug && a.status === "PUBLISHED"
-  );
+  const article = await getPublishedArticleBySlug(slug);
 
   if (!article) {
     notFound();
   }
 
-  const related = JOURNAL_ARTICLES.filter(
-    (a) => a.slug !== article.slug && a.status === "PUBLISHED"
-  ).slice(0, 2);
+  const all = await getPublishedJournalArticles();
+  const related = all.filter((a) => a.slug !== article.slug).slice(0, 2);
 
   return <ArticleReader article={article} related={related} />;
 }

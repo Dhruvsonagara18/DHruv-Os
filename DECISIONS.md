@@ -19,3 +19,13 @@
 - **Context:** Only Dhruv Sonagara's name, B.Tech CSE status, SVNIT Surat location, and two repository pointers (`MovieBook`, `GRANTLY`) are verified at start.
 - **Decision:** Implement explicit verification states in the schema and UI so missing fields remain unpublished or display neutral unavailable states rather than placeholder boasts.
 - **Consequence:** Zero fabricated achievements or fake metrics; safe evolution via the Private Control Room.
+
+## ADR-005: Signed HS256 HTTP-Only Sessions (`jose` + `bcryptjs`) + Next.js 16 `proxy.ts`
+- **Context:** Next.js 16 deprecates `middleware.ts` in favor of `proxy.ts`, and beta `next-auth` releases carry external adapter churn.
+- **Decision:** Implement direct HS256 JWT sessions via `jose`, `bcryptjs` (cost 12) password hashing against `AdminUser`, same-origin CSRF checks, login rate limiting, and `proxy.ts` + server-side `getAdminSession()`/`requireAdminSession()` checks.
+- **Consequence:** Zero extra auth peer conflicts, deterministic Edge/Node verification, and strict server-side authorization.
+
+## ADR-006: Free-First PostgreSQL with Graceful Public Read Fallback
+- **Context:** Local development environments without Docker/local Postgres still need to boot and verify public routes, while production uses PostgreSQL via Prisma.
+- **Decision:** Configure Prisma 6 for PostgreSQL (free-tier Neon / Supabase or local Postgres) and isolate reads inside `lib/db/repositories/` so public views render verified baseline records cleanly until `DATABASE_URL` is connected, while admin login and mutations explicitly require PostgreSQL.
+- **Consequence:** Zero paid service dependency and uninterrupted local testing before provisioning cloud Postgres.

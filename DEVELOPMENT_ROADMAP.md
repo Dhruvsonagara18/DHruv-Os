@@ -23,12 +23,12 @@
 - [x] Build Engineering Journal (`/journal` and `/journal/[slug]`) with Markdown/MDX + syntax highlighting
 - [x] Build Contact (`/contact`) validated intake form and SEO (`sitemap.ts`, `robots.ts`)
 
-## Phase 3 — Backend & Database
-- [ ] Configure PostgreSQL connection + Prisma schema (`prisma/schema.prisma`)
-- [ ] Run initial migrations and verified-only seed script
-- [ ] Implement `lib/db/` repository layer and Zod validation schemas
-- [ ] Implement Auth.js authentication + `middleware.ts` protection
-- [ ] Connect Contact form (`/api/contact`) and Search (`/api/search`) to PostgreSQL
+## Phase 3 — Backend & Database *(Completed)*
+- [x] Configure PostgreSQL connection + Prisma 6 schema (`prisma/schema.prisma`, 22 normalized models)
+- [x] Add verified-only idempotent seed script (`prisma/seed.ts`)
+- [x] Implement `lib/db/` repository layer with graceful fallback and Zod validation (`lib/validation/schemas.ts`)
+- [x] Implement signed HS256 HTTP-only Auth (`lib/auth/session.ts`) + Next.js 16 `proxy.ts` protection
+- [x] Connect Contact (`/api/contact`), Search (`/api/search`), Health (`/api/health`), Projects, Journal, and About routes to repository layer
 
 ## Phase 4 — Private Control Room (`/admin`)
 - [ ] Secure login + server-side admin layout

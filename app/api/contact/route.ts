@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { saveContactMessage } from "@/lib/db/repositories/contact";
+import { contactInputSchema } from "@/lib/validation/schemas";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 5;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
@@ -33,50 +33,48 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: Record<string, unknown>;
+  let body: unknown;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  // Honeypot anti-spam trap
-  if (typeof body.companyWebsite === "string" && body.companyWebsite.trim()) {
+  if (
+    typeof body === "object" &&
+    body !== null &&
+    "companyWebsite" in body &&
+    typeof (body as { companyWebsite?: unknown }).companyWebsite === "string" &&
+    (body as { companyWebsite: string }).companyWebsite.trim()
+  ) {
     return NextResponse.json({ ok: true, accepted: true }, { status: 200 });
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const subject = typeof body.subject === "string" ? body.subject.trim() : "";
-  const message = typeof body.message === "string" ? body.message.trim() : "";
-
-  const fieldErrors: Record<string, string> = {};
-  if (name.length < 2 || name.length > 80) {
-    fieldErrors.name = "Please enter your name (2–80 characters).";
-  }
-  if (!EMAIL_REGEX.test(email) || email.length > 120) {
-    fieldErrors.email = "Please enter a valid email address.";
-  }
-  if (subject.length < 3 || subject.length > 140) {
-    fieldErrors.subject = "Please provide a clear subject (3–140 characters).";
-  }
-  if (message.length < 10 || message.length > 2000) {
-    fieldErrors.message = "Message must be between 10 and 2000 characters.";
-  }
-
-  if (Object.keys(fieldErrors).length > 0) {
+  const parsed = contactInputSchema.safeParse(body);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] ?? "form");
+      if (!fieldErrors[key]) {
+        fieldErrors[key] = issue.message;
+      }
+    }
     return NextResponse.json(
       { error: "Validation failed.", fieldErrors },
       { status: 400 }
     );
   }
 
+  const saveResult = await saveContactMessage(parsed.data, ip);
+
   return NextResponse.json(
     {
       ok: true,
-      persistence: "validation-only-pre-db",
-      message:
-        "Message validated successfully. Persistent Control Room database storage activates in Phase 3.",
+      persistence: saveResult.storageMode,
+      id: saveResult.id,
+      message: saveResult.persisted
+        ? "Message saved to the DHruv OS Control Room database."
+        : "Message validated successfully. Configure DATABASE_URL to persist directly into PostgreSQL.",
     },
     { status: 201 }
   );
