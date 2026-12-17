@@ -5,6 +5,7 @@ import {
   slugify,
 } from "@/lib/auth/admin-guard";
 import { estimateReadingTime } from "@/lib/data/journal-data";
+import { safeApiError } from "@/lib/utils/safe-error";
 import { journalInputSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
@@ -41,42 +42,46 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const d = parsed.data;
-  let categoryId: string | null = null;
-  if (d.categoryName) {
-    const cat = await prisma.blogCategory.upsert({
-      where: { slug: slugify(d.categoryName) },
-      update: { name: d.categoryName },
-      create: { name: d.categoryName, slug: slugify(d.categoryName) },
+  try {
+    const d = parsed.data;
+    let categoryId: string | null = null;
+    if (d.categoryName) {
+      const cat = await prisma.blogCategory.upsert({
+        where: { slug: slugify(d.categoryName) },
+        update: { name: d.categoryName },
+        create: { name: d.categoryName, slug: slugify(d.categoryName) },
+      });
+      categoryId = cat.id;
+    }
+
+    const post = await prisma.blogPost.create({
+      data: {
+        slug: d.slug,
+        title: d.title,
+        excerpt: d.excerpt,
+        contentMdx: d.contentMdx,
+        readingTimeMin: estimateReadingTime(d.contentMdx),
+        status: d.status,
+        categoryId,
+        publishedAt: d.status === "PUBLISHED" ? new Date() : null,
+      },
     });
-    categoryId = cat.id;
+
+    for (const tagName of d.tags) {
+      const tag = await prisma.blogTag.upsert({
+        where: { slug: slugify(tagName) },
+        update: { name: tagName },
+        create: { name: tagName, slug: slugify(tagName) },
+      });
+      await prisma.blogPostTag.create({
+        data: { postId: post.id, tagId: tag.id },
+      });
+    }
+
+    return NextResponse.json({ ok: true, item: post }, { status: 201 });
+  } catch (err) {
+    return safeApiError(err, "Unable to create article.");
   }
-
-  const post = await prisma.blogPost.create({
-    data: {
-      slug: d.slug,
-      title: d.title,
-      excerpt: d.excerpt,
-      contentMdx: d.contentMdx,
-      readingTimeMin: estimateReadingTime(d.contentMdx),
-      status: d.status,
-      categoryId,
-      publishedAt: d.status === "PUBLISHED" ? new Date() : null,
-    },
-  });
-
-  for (const tagName of d.tags) {
-    const tag = await prisma.blogTag.upsert({
-      where: { slug: slugify(tagName) },
-      update: { name: tagName },
-      create: { name: tagName, slug: slugify(tagName) },
-    });
-    await prisma.blogPostTag.create({
-      data: { postId: post.id, tagId: tag.id },
-    });
-  }
-
-  return NextResponse.json({ ok: true, item: post }, { status: 201 });
 }
 
 export async function PATCH(request: NextRequest) {

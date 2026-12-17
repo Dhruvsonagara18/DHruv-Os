@@ -4,6 +4,7 @@ import {
   guardAdminRead,
   slugify,
 } from "@/lib/auth/admin-guard";
+import { safeApiError } from "@/lib/utils/safe-error";
 import { projectInputSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
@@ -42,75 +43,79 @@ export async function POST(request: NextRequest) {
   }
 
   const d = parsed.data;
-  const created = await prisma.project.create({
-    data: {
-      slug: d.slug,
-      title: d.title,
-      tagline: d.tagline,
-      summary: d.summary,
-      problemStatement: d.problemStatement,
-      motivation: d.motivation,
-      frontendNotes: d.frontendNotes || null,
-      backendNotes: d.backendNotes || null,
-      databaseNotes: d.databaseNotes || null,
-      apiNotes: d.apiNotes || null,
-      challenges: d.challenges || null,
-      decisions: d.decisions || null,
-      solutions: d.solutions || null,
-      futureImprovements: d.futureImprovements,
-      status: d.status,
-      statusLabel: d.statusLabel,
-      verificationState: d.verificationState,
-      isFeatured: d.isFeatured,
-      isPublished: d.isPublished,
-      demoUrl: d.demoUrl || null,
-      repoUrl: d.repoUrl || null,
-      repoName: d.repoName || null,
-      timelineLabel: d.timelineLabel || null,
-    },
-  });
+  try {
+    const created = await prisma.project.create({
+      data: {
+        slug: d.slug,
+        title: d.title,
+        tagline: d.tagline,
+        summary: d.summary,
+        problemStatement: d.problemStatement,
+        motivation: d.motivation,
+        frontendNotes: d.frontendNotes || null,
+        backendNotes: d.backendNotes || null,
+        databaseNotes: d.databaseNotes || null,
+        apiNotes: d.apiNotes || null,
+        challenges: d.challenges || null,
+        decisions: d.decisions || null,
+        solutions: d.solutions || null,
+        futureImprovements: d.futureImprovements,
+        status: d.status,
+        statusLabel: d.statusLabel,
+        verificationState: d.verificationState,
+        isFeatured: d.isFeatured,
+        isPublished: d.isPublished,
+        demoUrl: d.demoUrl || null,
+        repoUrl: d.repoUrl || null,
+        repoName: d.repoName || null,
+        timelineLabel: d.timelineLabel || null,
+      },
+    });
 
-  if (d.technologyNames?.length) {
-    for (const techName of d.technologyNames) {
-      const tech = await prisma.technology.upsert({
-        where: { slug: slugify(techName) },
-        update: {},
-        create: { name: techName, slug: slugify(techName), isPublished: true },
-      });
-      await prisma.projectTechnology.create({
-        data: { projectId: created.id, technologyId: tech.id },
+    if (d.technologyNames?.length) {
+      for (const techName of d.technologyNames) {
+        const tech = await prisma.technology.upsert({
+          where: { slug: slugify(techName) },
+          update: {},
+          create: { name: techName, slug: slugify(techName), isPublished: true },
+        });
+        await prisma.projectTechnology.create({
+          data: { projectId: created.id, technologyId: tech.id },
+        });
+      }
+    }
+
+    if (d.architectureNodes?.length) {
+      await prisma.projectArchitectureNode.createMany({
+        data: d.architectureNodes.map((n) => ({
+          projectId: created.id,
+          nodeKey: n.nodeKey,
+          label: n.label,
+          layer: n.layer,
+          summary: n.summary,
+          techStack: n.techStack,
+          posX: n.posX,
+          posY: n.posY,
+        })),
       });
     }
-  }
 
-  if (d.architectureNodes?.length) {
-    await prisma.projectArchitectureNode.createMany({
-      data: d.architectureNodes.map((n) => ({
-        projectId: created.id,
-        nodeKey: n.nodeKey,
-        label: n.label,
-        layer: n.layer,
-        summary: n.summary,
-        techStack: n.techStack,
-        posX: n.posX,
-        posY: n.posY,
-      })),
-    });
-  }
+    if (d.architectureEdges?.length) {
+      await prisma.projectArchitectureEdge.createMany({
+        data: d.architectureEdges.map((e) => ({
+          projectId: created.id,
+          sourceKey: e.sourceKey,
+          targetKey: e.targetKey,
+          label: e.label,
+          animated: e.animated,
+        })),
+      });
+    }
 
-  if (d.architectureEdges?.length) {
-    await prisma.projectArchitectureEdge.createMany({
-      data: d.architectureEdges.map((e) => ({
-        projectId: created.id,
-        sourceKey: e.sourceKey,
-        targetKey: e.targetKey,
-        label: e.label,
-        animated: e.animated,
-      })),
-    });
+    return NextResponse.json({ ok: true, item: created }, { status: 201 });
+  } catch (err) {
+    return safeApiError(err, "Unable to create project.");
   }
-
-  return NextResponse.json({ ok: true, item: created }, { status: 201 });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -225,6 +230,10 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "Missing project id." }, { status: 400 });
   }
 
-  await prisma.project.delete({ where: { id } });
-  return NextResponse.json({ ok: true });
+  try {
+    await prisma.project.delete({ where: { id } });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return safeApiError(err, "Unable to delete project.");
+  }
 }

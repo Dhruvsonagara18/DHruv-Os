@@ -250,7 +250,7 @@ export function WorkspaceInspector() {
               ["Institution", OWNER_IDENTITY.institution],
               ["Repository", OWNER_IDENTITY.repoName],
               ["Data Policy", "Verified records only (no fabricated metrics)"],
-              ["Active Stage", "Phase 1 — Visual Foundation"],
+              ["Active Stage", "All 7 Modules Active"],
             ].map(([label, value]) => (
               <div
                 key={label}

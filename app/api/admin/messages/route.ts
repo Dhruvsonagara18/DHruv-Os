@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { guardAdminMutation, guardAdminRead } from "@/lib/auth/admin-guard";
+import { safeApiError } from "@/lib/utils/safe-error";
 import { messageStatusSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
@@ -32,11 +33,15 @@ export async function PATCH(request: NextRequest) {
     );
   }
 
-  const item = await prisma.contactMessage.update({
-    where: { id: parsed.data.id },
-    data: { status: parsed.data.status },
-  });
-  return NextResponse.json({ ok: true, item });
+  try {
+    const item = await prisma.contactMessage.update({
+      where: { id: parsed.data.id },
+      data: { status: parsed.data.status },
+    });
+    return NextResponse.json({ ok: true, item });
+  } catch (err) {
+    return safeApiError(err, "Unable to update message status.");
+  }
 }
 
 export async function DELETE(request: NextRequest) {
@@ -48,6 +53,10 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "Missing message id." }, { status: 400 });
   }
 
-  await prisma.contactMessage.delete({ where: { id } });
-  return NextResponse.json({ ok: true });
+  try {
+    await prisma.contactMessage.delete({ where: { id } });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return safeApiError(err, "Unable to delete message.");
+  }
 }

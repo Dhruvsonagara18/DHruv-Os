@@ -7,23 +7,8 @@ import {
   verifySameOrigin,
 } from "@/lib/auth/session";
 import { getPrisma } from "@/lib/db/prisma";
+import { checkRateLimit } from "@/lib/utils/rate-limit";
 import { loginInputSchema } from "@/lib/validation/schemas";
-
-const LOGIN_WINDOW_MS = 15 * 60 * 1000;
-const MAX_ATTEMPTS = 5;
-const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-
-function checkLoginRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = loginAttempts.get(ip);
-  if (!entry || entry.resetAt < now) {
-    loginAttempts.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= MAX_ATTEMPTS) return false;
-  entry.count += 1;
-  return true;
-}
 
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
@@ -32,10 +17,14 @@ export async function POST(request: NextRequest) {
 
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (!checkLoginRateLimit(ip)) {
+  const limit = checkRateLimit("admin-login", ip, 5, 15 * 60 * 1000);
+  if (!limit.allowed) {
     return NextResponse.json(
       { error: "Too many login attempts. Please wait 15 minutes." },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
     );
   }
 

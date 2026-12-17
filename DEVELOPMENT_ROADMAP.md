@@ -38,20 +38,20 @@
 - [x] Contact Message inbox + Site Settings manager
 - [x] Connected `/about` and public repositories to CMS-managed fields
 
-## Phase 5 — Engineering Playground (`/playground`)
-- [ ] Algorithm Visualizer (Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort, BFS, DFS, Dijkstra) with play/pause/step/speed/custom input
-- [ ] Data Structure Lab (Array, Linked List, Stack, Queue, Hash Map, BST, Heap, Graph)
-- [ ] Isolated SQLite WASM SQL Playground (`SELECT`, `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, `INSERT`, `UPDATE`, `DELETE`)
+## Phase 5 — Engineering Playground (`/playground`) *(Completed)*
+- [x] Algorithm Visualizer (Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort, BFS, DFS, Dijkstra) with play/pause/step/reset/speed/custom input & complexity badges
+- [x] Data Structure Lab (Array, Linked List, Stack, Queue, Hash Map, BST, Min-Heap, Graph)
+- [x] Isolated SQLite WASM SQL Playground (`SELECT`, `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, `INSERT`, `UPDATE`, `DELETE`)
 
-## Phase 6 — AI Portfolio Assistant & External Integrations
-- [ ] GitHub API service with DB caching, timestamps, and rate-limit handling
-- [ ] Optional LeetCode/external adapter with strict availability checks
-- [ ] Vercel AI SDK streaming `/api/assistant` grounded strictly on verified DB content + rate limiting
+## Phase 6 — AI Portfolio Assistant & External Integrations *(Completed)*
+- [x] GitHub API service (`/api/github`) with DB/memory caching, timestamps, and rate-limit handling
+- [x] Extensible LeetCode/external adapter slot with honest unavailable fallback
+- [x] Vercel AI SDK streaming `/api/assistant` + `AssistantDrawer` grounded strictly on verified DB content + rate limiting
 
-## Phase 7 — Quality, Security & Deployment Readiness
-- [ ] Full Playwright E2E suite, TypeScript, ESLint, and production build checks
-- [ ] Accessibility, keyboard navigation, and console-error audit
-- [ ] Owner public-content approval checklist before deployment
+## Phase 7 — Quality, Security & Deployment Readiness *(Completed)*
+- [x] Security hardening: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, rate limiting, and safe Prisma error mapping
+- [x] Full unit tests (9/9), `tsc`, `eslint`, `next build`, and Playwright E2E checks across Phases 1–7
+- [x] Owner public-content approval checklist generated (`PUBLIC_DISCLOSURE_CHECKLIST.md`) — awaiting owner approval before public deployment
 
 ---
 

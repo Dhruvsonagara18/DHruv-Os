@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { AssistantDrawer } from "@/components/assistant/AssistantDrawer";
 import { CommandPalette } from "@/components/command-palette/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { TopNav } from "@/components/layout/TopNav";
@@ -20,6 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="relative z-10 flex-1">{children}</main>
       <Footer />
       <CommandPalette />
+      <AssistantDrawer />
     </div>
   );
 }

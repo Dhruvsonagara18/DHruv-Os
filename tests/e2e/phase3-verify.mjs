@@ -50,7 +50,7 @@ async function run() {
     // 1. Verify /api/health reports Phase 3 structured diagnostics
     const healthRes = await fetch(`${BASE_URL}/api/health`);
     const healthJson = await healthRes.json();
-    assert(healthJson.status === "ok" && healthJson.phase === 3, "Unexpected /api/health payload");
+    assert(healthJson.status === "ok" && healthJson.phase >= 3, "Unexpected /api/health payload");
 
     // 2. Verify /api/auth/session reports unauthenticated
     const sessionRes = await fetch(`${BASE_URL}/api/auth/session`);

@@ -1,35 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { saveContactMessage } from "@/lib/db/repositories/contact";
+import { checkRateLimit } from "@/lib/utils/rate-limit";
 import { contactInputSchema } from "@/lib/validation/schemas";
-
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX_REQUESTS = 5;
-const ipHits = new Map<string, { count: number; resetAt: number }>();
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipHits.get(ip);
-  if (!entry || entry.resetAt < now) {
-    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= RATE_MAX_REQUESTS) {
-    return false;
-  }
-  entry.count += 1;
-  return true;
-}
 
 export async function POST(request: NextRequest) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
 
-  if (!checkRateLimit(ip)) {
+  const limit = checkRateLimit("contact", ip, 5, 10 * 60 * 1000);
+  if (!limit.allowed) {
     return NextResponse.json(
       {
         error: "Too many messages submitted recently. Please try again later.",
       },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
     );
   }
 

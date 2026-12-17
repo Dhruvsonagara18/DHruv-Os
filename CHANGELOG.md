@@ -2,6 +2,12 @@
 
 All notable changes to **DHruv OS** are documented in this file.
 
+## [1.0.0] — Phases 5–7: Security Hardening, Engineering Playground, AI Assistant, Telemetry & QA (Completed)
+- **Security Hardening:** Added strict HTTP security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy`) in `next.config.ts`, centralized sliding-window rate limiting (`lib/utils/rate-limit.ts`) with `Retry-After` headers, and safe database error sanitization (`lib/utils/safe-error.ts`).
+- **Phase 5 — Engineering Playground (`/playground`):** Built pure TypeScript step generators and interactive `AlgorithmVisualizer` (10 algorithms), interactive `DataStructureLab` (8 structures), and isolated in-browser `sql.js` WASM `SqlPlayground` with local `/sql-wasm.wasm`.
+- **Phase 6 — Developer Intelligence & AI Portfolio Assistant:** Built cached official GitHub REST telemetry (`lib/integrations/github.ts`, `/api/github`, `IntelligenceDashboard`) and Vercel AI SDK streaming assistant (`/api/assistant`, `lib/ai/provider.ts`, `lib/ai/knowledge.ts`, `AssistantDrawer`) grounded strictly on verified site records with graceful unavailable states.
+- **Phase 7 — Quality & Disclosure Checklist:** Created `PUBLIC_DISCLOSURE_CHECKLIST.md`, added algorithm/rate-limit unit tests (`tests/unit/algorithms-and-ratelimit.test.ts`), and verified all 9 unit tests, `tsc`, `eslint`, `next build`, and `tests/e2e/phase5-6-7-verify.mjs` (`PHASE5_6_7_BROWSER_QA_PASSED`).
+
 ## [0.5.0] — Phase 4: Private Control Room CMS (Completed)
 - Implemented 9 protected Control Room API route handlers (`/api/admin/profile`, `education`, `projects`, `technologies`, `experience`, `achievements`, `journal`, `messages`, `settings`) guarded by `guardAdminMutation` / `guardAdminRead` (HS256 session verification + same-origin CSRF check).
 - Built responsive Control Room shell (`AdminShell`) and full CMS editors under `app/admin/(protected)/` for Profile, Education, Projects + React Flow nodes/edges, Skills Catalog (without arbitrary percentage bars), Experience & Achievements, Engineering Journal, Contact Inbox triage, and Site Settings.

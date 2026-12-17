@@ -15,8 +15,11 @@
     "test:unit": "tsx --test tests/unit/*.test.ts tests/unit/*.test.mjs"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.143",
+    "@ai-sdk/openai": "^4.0.138",
     "@prisma/client": "^6.19.3",
     "@xyflow/react": "^13.1.0",
+    "ai": "^7.1.10",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "highlight.js": "^11.13.0",
@@ -30,6 +33,7 @@
     "react-markdown": "^10.1.0",
     "rehype-highlight": "^7.0.2",
     "remark-gfm": "^4.0.1",
+    "sql.js": "^1.17.0",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
@@ -39,6 +43,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sql.js": "^1.16.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "playwright": "^1.66.0",

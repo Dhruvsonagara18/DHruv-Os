@@ -296,7 +296,7 @@ export function CommandCenterView() {
                     </ul>
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-accent">
-                    {track.phase}
+                    Open Lab
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </Link>
@@ -314,7 +314,7 @@ export function CommandCenterView() {
                   <Activity className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   Developer Intelligence
                 </span>
-                <Badge variant="mono">Awaiting Phase 6 Sync</Badge>
+                <Badge variant="success" dot>Live Cached API</Badge>
               </div>
               <CardTitle className="mt-2 text-lg">
                 Real Telemetry, Honest Fallbacks

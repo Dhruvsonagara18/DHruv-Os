@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  Bot,
   Command,
   Compass,
   CornerDownLeft,
@@ -16,6 +17,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { openAssistantDrawer } from "@/components/assistant/AssistantDrawer";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import {
   OWNER_IDENTITY,
@@ -133,6 +135,18 @@ export function CommandPalette() {
         run: () => {
           close();
           window.dispatchEvent(new CustomEvent("dhruv-os:focus-search"));
+        },
+      },
+      {
+        id: "sys-assistant",
+        label: "Open AI Portfolio Assistant",
+        hint: "Ask verified questions about DHruv OS projects and labs",
+        category: "System",
+        icon: <Bot className="h-4 w-4 text-accent" aria-hidden="true" />,
+        keywords: "ai assistant chat ask question",
+        run: () => {
+          close();
+          openAssistantDrawer();
         },
       },
       {

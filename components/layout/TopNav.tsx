@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Command, Menu, Shield, X } from "lucide-react";
+import { Bot, Command, Menu, Shield, X } from "lucide-react";
+import { openAssistantDrawer } from "@/components/assistant/AssistantDrawer";
 import { DhruvLogo } from "@/components/brand/DhruvBrand";
 import { openCommandPalette } from "@/components/command-palette/CommandPalette";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
@@ -90,6 +91,16 @@ export function TopNav() {
           >
             <Command className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span className="hidden xl:inline">Commands</span>
+          </Button>
+
+          <Button
+            variant="icon"
+            size="icon"
+            onClick={openAssistantDrawer}
+            aria-label="Open AI Portfolio Assistant"
+            title="AI Portfolio Assistant"
+          >
+            <Bot className="h-4 w-4 text-accent" aria-hidden="true" />
           </Button>
 
           <ThemeToggle />
